@@ -92,7 +92,7 @@ export const Navbar: React.FC = () => {
               href="/#why-lifequest"
               className="px-2.5 py-1.5 rounded-lg text-[13px] font-semibold text-slate-700 hover:text-[#174E3D] hover:bg-slate-100/70 transition-colors"
             >
-              About LIFEQUEST
+              About Insurance रथ
             </a>
 
             {/* Insurance Products Dropdown */}
@@ -236,7 +236,7 @@ export const Navbar: React.FC = () => {
               className="px-3.5 py-2 rounded-xl text-xs font-extrabold text-[#087F79] border border-[#087F79]/30 hover:bg-[#087F79]/8 transition-colors inline-flex items-center gap-1.5"
             >
               <Compass className="w-4 h-4 text-[#933FBA]" />
-              EXPLORE LIFEQUEST
+              EXPLORE Insurance रथ
             </button>
             <button
               onClick={() => navigate('/quest-ai')}
@@ -264,7 +264,7 @@ export const Navbar: React.FC = () => {
             Home
           </Link>
           <Link to="/explore-world" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-bold text-[#933FBA] hover:bg-[#933FBA]/8">
-            <Compass className="w-4 h-4" /> Explore LIFEQUEST World (3D Islands)
+            <Compass className="w-4 h-4" /> Explore Insurance रथ World (3D Islands)
           </Link>
           <Link to="/quest-ai" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-[#087F79]/8">
             <Bot className="w-4 h-4 text-[#087F79]" /> Quest AI – Insurance Advisor
@@ -279,7 +279,7 @@ export const Navbar: React.FC = () => {
             <Lock className="w-4 h-4 text-[#0866B2]" /> SecureVault – Document Integrity
           </Link>
           <Link to="/rewards" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-[#087F79]/8">
-            <Award className="w-4 h-4 text-[#F28B55]" /> LIFEQUEST Rewards & QuestPartner
+            <Award className="w-4 h-4 text-[#F28B55]" /> Insurance रथ Rewards & QuestPartner
           </Link>
           <Link to="/dashboard" onClick={() => setMobileOpen(false)} className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-[#087F79]/8">
             Policyholder Dashboard

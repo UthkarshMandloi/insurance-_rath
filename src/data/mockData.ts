@@ -315,7 +315,7 @@ export const SAMPLE_RECOMMENDATIONS: Record<string, InsuranceRecommendation[]> =
     {
       id: 'rec-term-essential',
       category: 'Pure Term Life Protection',
-      name: 'LIFEQUEST Essential Term Shield (Illustrative)',
+      name: 'Insurance रथ Essential Term Shield (Illustrative)',
       illustrativeCoverage: '₹50 Lakh – ₹75 Lakh',
       samplePremium: '₹680 / month (Sample)',
       premiumFrequency: 'Monthly / Annual',
@@ -333,7 +333,7 @@ export const SAMPLE_RECOMMENDATIONS: Record<string, InsuranceRecommendation[]> =
     {
       id: 'rec-health-family',
       category: 'Family Health & Hospitalisation',
-      name: 'LIFEQUEST CarePlus Floater (Illustrative)',
+      name: 'Insurance रथ CarePlus Floater (Illustrative)',
       illustrativeCoverage: '₹10 Lakh Sum Insured',
       samplePremium: '₹920 / month (Sample)',
       premiumFrequency: 'Monthly / Annual',
@@ -351,7 +351,7 @@ export const SAMPLE_RECOMMENDATIONS: Record<string, InsuranceRecommendation[]> =
     {
       id: 'rec-income-saver',
       category: 'Protection + Disciplined Savings',
-      name: 'LIFEQUEST FlexiSave Goal Plan (Illustrative)',
+      name: 'Insurance रथ FlexiSave Goal Plan (Illustrative)',
       illustrativeCoverage: '₹25 Lakh Cover + Goal Corpus',
       samplePremium: '₹1,250 / month (Sample)',
       premiumFrequency: 'Monthly',
@@ -384,7 +384,7 @@ export const INITIAL_LEDGER_BLOCKS: LedgerBlock[] = [
     txHash: '0x3b12...88a4c0',
     timestamp: '2026-12-26 11:42 IST',
     eventType: 'POLICY_HASH_ANCHORED',
-    actor: 'LIFEQUEST Vault Engine',
+    actor: 'Insurance रथ Vault Engine',
     documentHash: 'sha256:4c21e9a0...33b8',
     status: 'Confirmed',
   },
@@ -607,7 +607,7 @@ export const INITIAL_ACTIVE_POLICIES: ActivePolicy[] = [
   {
     id: 'pol-1',
     policyNumber: 'LQ-DEMO-88421',
-    name: 'LIFEQUEST Essential Term Shield (Demo)',
+    name: 'Insurance रथ Essential Term Shield (Demo)',
     category: 'Term Life',
     illustrativeCover: '₹75,00,000',
     samplePremium: '₹840 / mo',

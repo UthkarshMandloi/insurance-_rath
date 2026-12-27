@@ -219,8 +219,8 @@ export const DEMO_TESTIMONIALS = [
 
 export const FAQ_ITEMS: FAQItem[] = [
   {
-    q: 'Is LIFEQUEST 360° an officially launched SBI Life product?',
-    a: 'No. LIFEQUEST 360° is a proposed conceptual prototype developed for SBI Life IdeationX. All insurance products, premiums, benefits, rewards, and Web3 integrations shown here are illustrative and subject to insurer and regulatory approval.',
+    q: 'Is Insurance रथ an officially launched SBI Life product?',
+    a: 'No. Insurance रथ is a proposed conceptual prototype developed for SBI Life IdeationX. All insurance products, premiums, benefits, rewards, and Web3 integrations shown here are illustrative and subject to insurer and regulatory approval.',
   },
   {
     q: 'Are the coverage calculator and Quest AI estimates official insurance quotations?',

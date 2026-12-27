@@ -147,7 +147,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setRole(newRole);
       showToast(
         `Switched to ${newRole === 'customer' ? 'Member View' : 'Agent View'}`,
-        'Demo role updated across LIFEQUEST 360°.',
+        'Demo role updated across Insurance रथ.',
         'info'
       );
     },

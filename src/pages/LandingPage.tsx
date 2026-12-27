@@ -206,7 +206,7 @@ export const LandingPage: React.FC = () => {
                   className="px-5 py-2.5 rounded-lg font-bold text-[13px] text-[#FFFDF9] bg-white/15 hover:bg-white/25 border border-white/30 transition-all inline-flex items-center gap-1.5"
                 >
                   <Compass className="w-4 h-4 text-[#F3C75B]" />
-                  EXPLORE LIFEQUEST 360°
+                  EXPLORE Insurance रथ
                 </Link>
               </div>
 
@@ -357,7 +357,7 @@ export const LandingPage: React.FC = () => {
                 Continuous Financial Wellness
               </span>
               <h2 className="text-[21px] sm:text-[26px] font-extrabold text-[#174E3D]">
-                Why Choose LIFEQUEST 360°?
+                Why Choose Insurance रथ?
               </h2>
             </div>
             <p className="text-[13px] text-slate-600 max-w-md">
@@ -658,7 +658,7 @@ export const LandingPage: React.FC = () => {
                 Technology & Product Innovations
               </span>
               <h2 className="text-[21px] sm:text-[26px] font-extrabold text-[#174E3D]">
-                The LIFEQUEST Difference
+                The Insurance रथ Difference
               </h2>
             </div>
             <span className="text-[12px] text-slate-500">
@@ -744,7 +744,7 @@ export const LandingPage: React.FC = () => {
               How Claims & Family Protection Work Together
             </h2>
             <p className="text-[13px] sm:text-[14px] text-slate-600 leading-relaxed">
-              A life insurance policy is only as reassuring as its claim experience. LIFEQUEST
+              A life insurance policy is only as reassuring as its claim experience. Insurance रथ
               keeps your nominee details, policy checksums, and required claim documents (Claim
               Form, KYC, Discharge Summary or Official Certificates) organised ahead of time—while
               final claim verification and settlement always remain with the insurer.
@@ -788,7 +788,7 @@ export const LandingPage: React.FC = () => {
           <div className="rounded-xl bg-gradient-to-r from-[#174E3D] via-[#087F79] to-[#933FBA] p-5 sm:p-6 text-[#FFFDF9] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="space-y-2 max-w-2xl">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#F3C75B]">
-                LIFEQUEST Rewards & 3D Exploration
+                Insurance रथ Rewards & 3D Exploration
               </span>
               <h2 className="text-[20px] sm:text-[24px] font-extrabold">
                 Responsible Financial Habits, Rewarded From Bronze to Diamond

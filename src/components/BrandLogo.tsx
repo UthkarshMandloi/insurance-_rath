@@ -20,7 +20,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         viewBox="0 0 48 48"
         fill="none"
         className="w-10 h-10 shrink-0"
-        aria-label="LIFEQUEST 360° Logo"
+        aria-label="Insurance रथ Logo"
       >
         <defs>
           <linearGradient id="lqRing" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
@@ -67,8 +67,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
                 isLightText ? 'text-[#FFFDF9]' : 'text-[#174E3D]'
               }`}
             >
-              LIFEQUEST{' '}
-              <span className={isLightText ? 'text-[#F3C75B]' : 'text-[#087F79]'}>360°</span>
+              Insurance{' '}
+              <span className={isLightText ? 'text-[#F3C75B]' : 'text-[#087F79]'}>रथ</span>
             </span>
           </div>
           <span

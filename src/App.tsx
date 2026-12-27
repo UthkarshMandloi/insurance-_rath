@@ -14,6 +14,7 @@ import { SecureVaultPage } from './pages/SecureVaultPage';
 import { ClaimCarePage } from './pages/ClaimCarePage';
 import { RewardsPage } from './pages/RewardsPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { ExploreWorldPage } from './pages/ExploreWorldPage';
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -39,6 +40,7 @@ export function App() {
               <Route path="/claims-ai" element={<ClaimCarePage />} />
               <Route path="/rewards" element={<RewardsPage />} />
               <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/explore-world" element={<ExploreWorldPage />} />
             </Routes>
           </main>
           <Footer />

@@ -7,11 +7,8 @@ import {
   TrendingUp,
   HeartPulse,
   Trophy,
-  Bot,
   Lock,
-  FileCheck2,
   Users,
-  Award,
   ArrowRight,
   Sparkles,
   CheckCircle2,
@@ -19,6 +16,14 @@ import {
   Info,
 } from 'lucide-react';
 import { INCOME_JOURNEY_TIERS } from '../data/mockData';
+import {
+  ClaimCareIllustration,
+  QuestAIIllustration,
+  SecureVaultIllustration,
+  ShieldAuraIllustration,
+  TogetherShieldIllustration,
+  TrophyGiftIllustration,
+} from '../components/illustrations/VisualAssets';
 
 const PILLARS = [
   {
@@ -65,7 +70,7 @@ const BREAKTHROUGH_FEATURES = [
     title: 'Quest AI – Your Personal Insurance Guide',
     desc: 'Friendly AI advisor that prioritizes affordability, explains policy terms simply, and compares illustrative options without pushing expensive plans.',
     to: '/quest-ai',
-    icon: Bot,
+    illustration: QuestAIIllustration,
     cta: 'Chat with Quest AI',
   },
   {
@@ -74,7 +79,7 @@ const BREAKTHROUGH_FEATURES = [
     title: 'Insurance रथ SecureVault – Your Data. Your Control.',
     desc: 'Encrypted off-chain document storage paired with simulated blockchain hashes for tamper-evident verification and granular consent control.',
     to: '/security',
-    icon: Lock,
+    illustration: SecureVaultIllustration,
     cta: 'Inspect SecureVault',
   },
   {
@@ -83,7 +88,7 @@ const BREAKTHROUGH_FEATURES = [
     title: 'ClaimCare AI – Claims Without Confusion.',
     desc: 'Step-by-step claim preparation, document checklists, and transparent status tracking—helping families navigate claims with clarity.',
     to: '/claims-ai',
-    icon: FileCheck2,
+    illustration: ClaimCareIllustration,
     cta: 'Try Claims Assistant',
   },
   {
@@ -92,7 +97,7 @@ const BREAKTHROUGH_FEATURES = [
     title: 'TogetherShield – One Plan. Shared Protection.',
     desc: 'Dual-member shared protection concept for couples and families, with clear beneficiary rules and interactive payout simulation.',
     to: '/shared-insurance',
-    icon: Users,
+    illustration: TogetherShieldIllustration,
     cta: 'Launch Simulator',
   },
   {
@@ -101,7 +106,7 @@ const BREAKTHROUGH_FEATURES = [
     title: 'QuestPartner – Earn While You Protect Lives.',
     desc: 'Compliance-first agent rewards for verified onboarding, claims help, and training—keeping customer suitability at the center.',
     to: '/rewards',
-    icon: Award,
+    illustration: TrophyGiftIllustration,
     cta: 'View Agent Portal',
   },
 ];
@@ -257,7 +262,7 @@ export const LandingPage: React.FC = () => {
                   className="hidden sm:flex absolute -left-4 top-12 bg-white rounded-2xl p-3 shadow-lg border border-slate-100 items-center gap-2.5 max-w-[190px]"
                 >
                   <div className="w-9 h-9 rounded-xl bg-[#0866B2]/10 text-[#0866B2] flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-5 h-5" />
+                    <ShieldAuraIllustration className="w-7 h-7" />
                   </div>
                   <div>
                     <p className="text-xs font-bold text-[#002B5C]">Family Shield</p>
@@ -449,18 +454,16 @@ export const LandingPage: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {BREAKTHROUGH_FEATURES.map((feat) => {
-            const Icon = feat.icon;
+            const Illustration = feat.illustration;
             return (
               <Link
                 key={feat.id}
                 to={feat.to}
-                className="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs hover:shadow-lg hover:border-[#0866B2]/40 transition-all flex flex-col justify-between"
+                className="group bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:shadow-lg hover:border-[#0866B2]/40 hover:-translate-y-1 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="w-11 h-11 rounded-xl bg-[#F4F8FC] text-[#0866B2] group-hover:bg-[#0866B2] group-hover:text-white transition-colors flex items-center justify-center">
-                      <Icon className="w-5 h-5" />
-                    </div>
+                    <Illustration className="w-14 h-14 group-hover:scale-105 transition-transform" />
                     <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
                       {feat.badge.split('•')[0]}
                     </span>

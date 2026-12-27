@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { Users, Shield, HeartHandshake, Sparkles, Info, UserPlus, CheckCircle2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { TogetherShieldIllustration } from '../components/illustrations/VisualAssets';
 
 const COVERAGE_OPTIONS = ['₹25 Lakh', '₹50 Lakh', '₹75 Lakh', '₹1 Crore'];
 
 export const SharedInsurancePage: React.FC = () => {
-  const { showToast } = useApp();
+  const { showToast, triggerCelebration, userPoints } = useApp();
   const [member1Name, setMember1Name] = useState('Aarav Sharma');
   const [member2Added, setMember2Added] = useState(true);
   const [member2Name, setMember2Name] = useState('Meera Sharma');
@@ -34,18 +35,21 @@ export const SharedInsurancePage: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0866B2]/10 text-[#0866B2] text-xs font-bold mb-2">
-            <Sparkles className="w-3.5 h-3.5" />
-            Feature 04 • Proposed Product Innovation
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#002B5C]">
-            TogetherShield – One Plan. Shared Protection.
-          </h1>
-          <p className="text-sm text-slate-600 mt-1 max-w-2xl">
-            A conceptual shared insurance arrangement designed for couples and families—bringing
-            two eligible members under one unified protection shield.
-          </p>
+        <div className="flex items-start gap-4">
+          <TogetherShieldIllustration className="w-16 h-16 shrink-0 hidden sm:block" />
+          <div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0866B2]/10 text-[#0866B2] text-xs font-bold mb-2">
+              <Sparkles className="w-3.5 h-3.5" />
+              Feature 04 • Proposed Product Innovation
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#002B5C]">
+              TogetherShield – One Plan. Shared Protection.
+            </h1>
+            <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+              A conceptual shared insurance arrangement designed for couples and families—bringing
+              two eligible members under one unified protection shield.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -121,7 +125,16 @@ export const SharedInsurancePage: React.FC = () => {
               <div className="py-3">
                 <p className="text-sm font-semibold mb-3">No second member linked yet.</p>
                 <button
-                  onClick={() => setMember2Added(true)}
+                  onClick={() => {
+                    setMember2Added(true);
+                    triggerCelebration({
+                      title: 'Member Linked to Shield!',
+                      subtitle: `${member2Name} (${relationship}) is now connected under ${coverageAmount} Shared Protection.`,
+                      xpEarned: 100,
+                      updatedBalance: userPoints + 100,
+                      showConfetti: false,
+                    });
+                  }}
                   className="w-full py-2 rounded-xl bg-white text-[#002B5C] text-xs font-bold inline-flex items-center justify-center gap-1.5"
                 >
                   <UserPlus className="w-4 h-4" />

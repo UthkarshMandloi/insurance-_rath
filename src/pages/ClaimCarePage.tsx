@@ -10,6 +10,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { ClaimCareIllustration } from '../components/illustrations/VisualAssets';
 
 type ClaimType = 'health' | 'death' | 'other';
 
@@ -82,7 +83,7 @@ const TIMELINE_STAGES = [
 ];
 
 export const ClaimCarePage: React.FC = () => {
-  const { showToast } = useApp();
+  const { showToast, triggerCelebration, unlockAchievement, userPoints } = useApp();
   const [claimType, setClaimType] = useState<ClaimType | null>(null);
   const [policyId, setPolicyId] = useState('LQ-DEMO-88421');
   const [description, setDescription] = useState('');
@@ -114,7 +115,20 @@ export const ClaimCarePage: React.FC = () => {
   const handleAdvanceDemoStage = () => {
     setTimelineStage((prev) => {
       const next = prev < TIMELINE_STAGES.length - 1 ? prev + 1 : 0;
-      showToast('Demo Claim Status Updated', `Stage: ${TIMELINE_STAGES[next]} (Demo Data)`, 'info');
+      if (next === TIMELINE_STAGES.length - 1) {
+        const unlocked = unlockAchievement('ach-4');
+        triggerCelebration({
+          title: 'Demo Claim Workflow Complete!',
+          subtitle: `Policy ${policyId || 'LQ-DEMO-88421'} reached Decision stage in simulation.`,
+          xpEarned: 150,
+          updatedBalance: userPoints + 150,
+          referenceId: `CLM-${Math.floor(10000 + Math.random() * 90000)}`,
+          unlockedAchievement: unlocked,
+          showConfetti: false,
+        });
+      } else {
+        showToast('Demo Claim Status Updated', `Stage: ${TIMELINE_STAGES[next]} (Demo Data)`, 'info');
+      }
       return next;
     });
   };
@@ -123,17 +137,20 @@ export const ClaimCarePage: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0866B2]/10 text-[#0866B2] text-xs font-bold mb-2">
-            <FileCheck2 className="w-3.5 h-3.5" />
-            Feature 03 • AI Claims Preparation & Tracking
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#002B5C]">
-            ClaimCare AI – Claims Without Confusion.
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Guided claim preparation, document checklists, and transparent milestone tracking.
-          </p>
+        <div className="flex items-start gap-4">
+          <ClaimCareIllustration className="w-16 h-16 shrink-0 hidden sm:block" />
+          <div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0866B2]/10 text-[#0866B2] text-xs font-bold mb-2">
+              <FileCheck2 className="w-3.5 h-3.5" />
+              Feature 03 • AI Claims Preparation & Tracking
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#002B5C]">
+              ClaimCare AI – Claims Without Confusion.
+            </h1>
+            <p className="text-sm text-slate-600 mt-1">
+              Guided claim preparation, document checklists, and transparent milestone tracking.
+            </p>
+          </div>
         </div>
         <span className="self-start md:self-auto px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
           Demo Tracking Data Only

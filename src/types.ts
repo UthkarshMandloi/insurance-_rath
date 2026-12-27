@@ -1,10 +1,42 @@
 export type UserRole = 'customer' | 'agent';
 
+export type MembershipTierId = 'bronze' | 'silver' | 'gold' | 'platinum' | 'diamond';
+
+export interface MembershipTier {
+  id: MembershipTierId;
+  name: string;
+  minXP: number;
+  nextTierXP: number | null;
+  gradient: string;
+  accentColor: string;
+  benefits: string[];
+}
+
+export interface AchievementItem {
+  id: string;
+  title: string;
+  description: string;
+  xpBonus: number;
+  unlocked: boolean;
+  category: 'Protection' | 'Family' | 'Savings' | 'Claims' | 'Wellness' | 'Security';
+}
+
 export interface ToastMessage {
   id: string;
   title: string;
   description?: string;
   type: 'success' | 'info' | 'warning';
+}
+
+export interface SuccessCelebrationData {
+  title: string;
+  subtitle: string;
+  xpEarned?: number;
+  pointsDelta?: number;
+  updatedBalance?: number;
+  referenceId?: string;
+  unlockedAchievement?: string;
+  showConfetti?: boolean;
 }
 
 export interface IncomeJourneyTier {
@@ -58,8 +90,16 @@ export interface ConsentPermission {
 export interface RewardItem {
   id: string;
   title: string;
-  category: 'Electronics' | 'Smartwatches' | 'Gift Vouchers' | 'Shopping Vouchers' | 'Lifestyle' | 'Travel';
+  category:
+    | 'Electronics'
+    | 'Smartwatches'
+    | 'Smartphones'
+    | 'Gift Vouchers'
+    | 'Shopping Vouchers'
+    | 'Lifestyle'
+    | 'Travel';
   points: number;
+  availability: string;
   description: string;
   badge?: string;
   imageGradient: string;
@@ -72,6 +112,17 @@ export interface LeaderboardAgent {
   points: number;
   verifiedActivities: number;
   badge: string;
+  tier: MembershipTierId;
+  isCurrentUser?: boolean;
+}
+
+export interface CustomerLeaderboardEntry {
+  rank: number;
+  name: string;
+  initials: string;
+  xp: number;
+  tier: MembershipTierId;
+  avatarColor: string;
   isCurrentUser?: boolean;
 }
 
@@ -80,7 +131,8 @@ export interface UserMission {
   title: string;
   description: string;
   points: number;
-  category: 'Protection' | 'Savings' | 'Learning' | 'Wellness';
+  category: 'Protection' | 'Family' | 'Learning' | 'Savings' | 'Security' | 'Wellness';
+  actionLabel: string;
   completed: boolean;
 }
 

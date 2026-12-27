@@ -6,6 +6,7 @@ import { Footer } from './components/Footer';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { ToastContainer } from './components/ToastContainer';
 import { LoginModal } from './components/LoginModal';
+import { SuccessAnimation } from './components/gamification/SuccessAnimation';
 import { LandingPage } from './pages/LandingPage';
 import { QuestAIPage } from './pages/QuestAIPage';
 import { SharedInsurancePage } from './pages/SharedInsurancePage';
@@ -43,6 +44,7 @@ export function App() {
           <Footer />
           <MobileBottomNav />
           <LoginModal />
+          <SuccessAnimation />
           <ToastContainer />
         </div>
       </BrowserRouter>

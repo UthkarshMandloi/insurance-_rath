@@ -14,6 +14,7 @@ import {
 import { SAMPLE_RECOMMENDATIONS } from '../data/mockData';
 import { InsuranceRecommendation } from '../types';
 import { useApp } from '../context/AppContext';
+import { QuestAIIllustration } from '../components/illustrations/VisualAssets';
 
 interface ChatMessage {
   id: string;
@@ -86,7 +87,7 @@ const SIMPLE_TERMS = [
 ];
 
 export const QuestAIPage: React.FC = () => {
-  const { showToast } = useApp();
+  const { showToast, triggerCelebration, userPoints } = useApp();
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -233,9 +234,7 @@ export const QuestAIPage: React.FC = () => {
           {/* Chat Header */}
           <div className="px-5 py-3.5 border-b border-slate-100 bg-[#F4F8FC] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#002B5C] to-[#0866B2] text-white flex items-center justify-center">
-                <Bot className="w-5 h-5" />
-              </div>
+              <QuestAIIllustration className="w-10 h-10 shrink-0" />
               <div>
                 <p className="text-sm font-bold text-[#002B5C]">Quest AI</p>
                 <p className="text-[11px] text-[#16A36A] font-semibold">
@@ -476,6 +475,22 @@ export const QuestAIPage: React.FC = () => {
                       Learn More
                     </button>
                   </div>
+                  <button
+                    onClick={() => {
+                      const refId = `LQ-APP-${Math.floor(100000 + Math.random() * 900000)}`;
+                      triggerCelebration({
+                        title: 'Demo Application Submitted!',
+                        subtitle: `${rec.name} queued for illustrative underwriting review.`,
+                        xpEarned: 150,
+                        updatedBalance: userPoints + 150,
+                        referenceId: refId,
+                        showConfetti: true,
+                      });
+                    }}
+                    className="mt-2.5 w-full py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-[#002B5C] to-[#0866B2] text-white hover:opacity-95 active:scale-[0.98] transition-all"
+                  >
+                    Apply (Demo Simulation)
+                  </button>
                 </div>
               );
             })}

@@ -1,13 +1,177 @@
 import {
+  AchievementItem,
   ActivePolicy,
   ConsentPermission,
+  CustomerLeaderboardEntry,
   IncomeJourneyTier,
   InsuranceRecommendation,
   LeaderboardAgent,
   LedgerBlock,
+  MembershipTier,
   RewardItem,
   UserMission,
 } from '../types';
+
+export const MEMBERSHIP_TIERS: MembershipTier[] = [
+  {
+    id: 'bronze',
+    name: 'Bronze Member',
+    minXP: 0,
+    nextTierXP: 500,
+    gradient: 'from-[#78350F] via-[#B45309] to-[#D97706]',
+    accentColor: '#F59E0B',
+    benefits: ['Quest AI Guided Access', 'Basic Financial Wellness Score'],
+  },
+  {
+    id: 'silver',
+    name: 'Silver Member',
+    minXP: 500,
+    nextTierXP: 1200,
+    gradient: 'from-[#475569] via-[#64748B] to-[#94A3B8]',
+    accentColor: '#CBD5E1',
+    benefits: ['Priority ClaimCare Checklist', '2x Quest Completion Streaks'],
+  },
+  {
+    id: 'gold',
+    name: 'Gold Member',
+    minXP: 1200,
+    nextTierXP: 2200,
+    gradient: 'from-[#002B5C] via-[#0866B2] to-[#00A9E8]',
+    accentColor: '#FACC15',
+    benefits: ['VIP Wellness Challenges', 'TogetherShield Priority Simulator', '1.5x Bonus XP'],
+  },
+  {
+    id: 'platinum',
+    name: 'Platinum Member',
+    minXP: 2200,
+    nextTierXP: 3500,
+    gradient: 'from-[#0F172A] via-[#002B5C] to-[#0284C7]',
+    accentColor: '#38BDF8',
+    benefits: ['Dedicated Advisor Support', 'Exclusive Partner Vouchers', 'Zero-Wait Vault Audits'],
+  },
+  {
+    id: 'diamond',
+    name: 'Diamond Member',
+    minXP: 3500,
+    nextTierXP: null,
+    gradient: 'from-[#1E1B4B] via-[#4C1D95] to-[#0866B2]',
+    accentColor: '#C084FC',
+    benefits: ['All-Ecosystem VIP Concierge', 'Max Tier Multiplier', 'Annual Wellness Summit'],
+  },
+];
+
+export function getTierForXP(xp: number): {
+  current: MembershipTier;
+  next: MembershipTier | null;
+  progressPercent: number;
+} {
+  let current = MEMBERSHIP_TIERS[0];
+  for (const t of MEMBERSHIP_TIERS) {
+    if (xp >= t.minXP) current = t;
+  }
+  const idx = MEMBERSHIP_TIERS.findIndex((t) => t.id === current.id);
+  const next = idx < MEMBERSHIP_TIERS.length - 1 ? MEMBERSHIP_TIERS[idx + 1] : null;
+  if (!next) return { current, next: null, progressPercent: 100 };
+  const span = next.minXP - current.minXP;
+  const gained = xp - current.minXP;
+  const progressPercent = Math.min(100, Math.max(0, Math.round((gained / span) * 100)));
+  return { current, next, progressPercent };
+}
+
+export const INITIAL_ACHIEVEMENTS: AchievementItem[] = [
+  {
+    id: 'ach-1',
+    title: 'First Protection Plan',
+    description: 'Completed your initial protection profile review.',
+    xpBonus: 100,
+    unlocked: true,
+    category: 'Protection',
+  },
+  {
+    id: 'ach-2',
+    title: 'Family Guardian',
+    description: 'Explored or linked shared protection for your loved ones.',
+    xpBonus: 150,
+    unlocked: true,
+    category: 'Family',
+  },
+  {
+    id: 'ach-3',
+    title: 'Savings Starter',
+    description: 'Completed a monthly emergency savings goal quest.',
+    xpBonus: 120,
+    unlocked: false,
+    category: 'Savings',
+  },
+  {
+    id: 'ach-4',
+    title: 'Claim Assistance Champion',
+    description: 'Prepared or tracked a claim workflow in ClaimCare AI.',
+    xpBonus: 150,
+    unlocked: false,
+    category: 'Claims',
+  },
+  {
+    id: 'ach-5',
+    title: 'Wellness Explorer',
+    description: 'Learned an insurance concept & boosted wellness.',
+    xpBonus: 100,
+    unlocked: false,
+    category: 'Wellness',
+  },
+  {
+    id: 'ach-6',
+    title: 'Digital Security Champion',
+    description: 'Verified digital document integrity in SecureVault.',
+    xpBonus: 150,
+    unlocked: false,
+    category: 'Security',
+  },
+];
+
+export const CUSTOMER_LEADERBOARD: CustomerLeaderboardEntry[] = [
+  {
+    rank: 1,
+    name: 'Diya Malhotra',
+    initials: 'DM',
+    xp: 3640,
+    tier: 'diamond',
+    avatarColor: 'from-purple-600 to-indigo-700',
+  },
+  {
+    rank: 2,
+    name: 'Kabir Verma',
+    initials: 'KV',
+    xp: 2480,
+    tier: 'platinum',
+    avatarColor: 'from-sky-500 to-blue-700',
+  },
+  {
+    rank: 3,
+    name: 'Aarav Sharma (You)',
+    initials: 'AS',
+    xp: 1450,
+    tier: 'gold',
+    avatarColor: 'from-[#002B5C] to-[#0866B2]',
+    isCurrentUser: true,
+  },
+  {
+    rank: 4,
+    name: 'Sneha Iyer',
+    initials: 'SI',
+    xp: 980,
+    tier: 'silver',
+    avatarColor: 'from-slate-500 to-slate-700',
+  },
+  {
+    rank: 5,
+    name: 'Arjun Patel',
+    initials: 'AP',
+    xp: 420,
+    tier: 'bronze',
+    avatarColor: 'from-amber-600 to-amber-800',
+  },
+];
 
 export const INCOME_JOURNEY_TIERS: IncomeJourneyTier[] = [
   {
@@ -77,7 +241,7 @@ export const SAMPLE_RECOMMENDATIONS: Record<string, InsuranceRecommendation[]> =
     {
       id: 'rec-term-essential',
       category: 'Pure Term Life Protection',
-      name: 'Insurance रथ Essential Term Shield (Illustrative)',
+      name: 'LIFEQUEST Essential Term Shield (Illustrative)',
       illustrativeCoverage: '₹50 Lakh – ₹75 Lakh',
       samplePremium: '₹680 / month (Sample)',
       premiumFrequency: 'Monthly / Annual',
@@ -95,7 +259,7 @@ export const SAMPLE_RECOMMENDATIONS: Record<string, InsuranceRecommendation[]> =
     {
       id: 'rec-health-family',
       category: 'Family Health & Hospitalisation',
-      name: 'Insurance रथ CarePlus Floater (Illustrative)',
+      name: 'LIFEQUEST CarePlus Floater (Illustrative)',
       illustrativeCoverage: '₹10 Lakh Sum Insured',
       samplePremium: '₹920 / month (Sample)',
       premiumFrequency: 'Monthly / Annual',
@@ -113,7 +277,7 @@ export const SAMPLE_RECOMMENDATIONS: Record<string, InsuranceRecommendation[]> =
     {
       id: 'rec-income-saver',
       category: 'Protection + Disciplined Savings',
-      name: 'Insurance रथ FlexiSave Goal Plan (Illustrative)',
+      name: 'LIFEQUEST FlexiSave Goal Plan (Illustrative)',
       illustrativeCoverage: '₹25 Lakh Cover + Goal Corpus',
       samplePremium: '₹1,250 / month (Sample)',
       premiumFrequency: 'Monthly',
@@ -146,7 +310,7 @@ export const INITIAL_LEDGER_BLOCKS: LedgerBlock[] = [
     txHash: '0x3b12...88a4c0',
     timestamp: '2026-12-26 11:42 IST',
     eventType: 'POLICY_HASH_ANCHORED',
-    actor: 'Insurance रथ Vault Engine',
+    actor: 'LIFEQUEST Vault Engine',
     documentHash: 'sha256:4c21e9a0...33b8',
     status: 'Confirmed',
   },
@@ -194,24 +358,37 @@ export const REWARD_MARKETPLACE_ITEMS: RewardItem[] = [
     title: 'NoiseFit Pro Smartwatch',
     category: 'Smartwatches',
     points: 1200,
+    availability: 'In Stock (Demo)',
     description: 'Track wellness metrics, heart rate & daily step goals.',
     badge: 'Popular',
     imageGradient: 'from-[#002B5C] to-[#0866B2]',
   },
   {
     id: 'rw-earbuds',
-    title: 'Sony Wireless ANC Earbuds',
+    title: 'Sony Wireless ANC Headphones',
     category: 'Electronics',
     points: 1800,
+    availability: 'Limited Demo Stock',
     description: 'Crisp audio for client calls and commute focus.',
     badge: 'Top Rated',
     imageGradient: 'from-[#0866B2] to-[#00A9E8]',
+  },
+  {
+    id: 'rw-phone',
+    title: '5G Productivity Smartphone',
+    category: 'Smartphones',
+    points: 4500,
+    availability: 'Platinum+ Tier (Demo)',
+    description: 'High-efficiency mobile workstation for digital advisors.',
+    badge: 'VIP Tier',
+    imageGradient: 'from-[#1E1B4B] to-[#0866B2]',
   },
   {
     id: 'rw-amazon',
     title: '₹2,000 Amazon Shopping Voucher',
     category: 'Shopping Vouchers',
     points: 800,
+    availability: 'Instant Digital',
     description: 'Instant digital voucher redeemable across categories.',
     imageGradient: 'from-[#0F172A] to-[#002B5C]',
   },
@@ -220,6 +397,7 @@ export const REWARD_MARKETPLACE_ITEMS: RewardItem[] = [
     title: '₹1,500 Dining & Lifestyle Gift Card',
     category: 'Gift Vouchers',
     points: 650,
+    availability: 'Instant Digital',
     description: 'Celebrate milestones with family dining & entertainment.',
     imageGradient: 'from-[#16A36A] to-[#0D9488]',
   },
@@ -228,6 +406,7 @@ export const REWARD_MARKETPLACE_ITEMS: RewardItem[] = [
     title: 'Executive Tech Backpack',
     category: 'Lifestyle',
     points: 950,
+    availability: 'In Stock (Demo)',
     description: 'Water-resistant commuter backpack for field agents.',
     imageGradient: 'from-[#1E3A8A] to-[#0866B2]',
   },
@@ -236,6 +415,7 @@ export const REWARD_MARKETPLACE_ITEMS: RewardItem[] = [
     title: '₹5,000 Weekend Staycation Voucher',
     category: 'Travel',
     points: 2500,
+    availability: 'Milestone Reward',
     description: 'Redeemable on curated domestic hotel & travel bookings.',
     badge: 'Milestone',
     imageGradient: 'from-[#002B5C] via-[#0866B2] to-[#00A9E8]',
@@ -250,6 +430,7 @@ export const LEADERBOARD_AGENTS: LeaderboardAgent[] = [
     points: 4850,
     verifiedActivities: 34,
     badge: 'Suitability Champion',
+    tier: 'diamond',
   },
   {
     rank: 2,
@@ -258,6 +439,7 @@ export const LEADERBOARD_AGENTS: LeaderboardAgent[] = [
     points: 4320,
     verifiedActivities: 29,
     badge: 'Claims Hero',
+    tier: 'diamond',
   },
   {
     rank: 3,
@@ -266,6 +448,7 @@ export const LEADERBOARD_AGENTS: LeaderboardAgent[] = [
     points: 2450,
     verifiedActivities: 18,
     badge: 'Trusted Advisor',
+    tier: 'platinum',
     isCurrentUser: true,
   },
   {
@@ -275,6 +458,7 @@ export const LEADERBOARD_AGENTS: LeaderboardAgent[] = [
     points: 2180,
     verifiedActivities: 16,
     badge: 'Fast Onboarder',
+    tier: 'gold',
   },
   {
     rank: 5,
@@ -283,40 +467,54 @@ export const LEADERBOARD_AGENTS: LeaderboardAgent[] = [
     points: 1940,
     verifiedActivities: 14,
     badge: 'Certified Learner',
+    tier: 'gold',
   },
 ];
 
 export const INITIAL_USER_MISSIONS: UserMission[] = [
   {
     id: 'm1',
-    title: 'Review your insurance coverage.',
-    description: 'Check if your current protection matches your monthly income and dependants.',
+    title: 'Complete your insurance profile.',
+    description: 'Verify your income band, dependants, and protection adequacy.',
     points: 150,
     category: 'Protection',
+    actionLabel: 'Complete',
     completed: true,
   },
   {
     id: 'm2',
-    title: 'Complete your emergency savings goal.',
-    description: 'Set aside your monthly emergency buffer target in the Savings Tracker.',
-    points: 200,
-    category: 'Savings',
+    title: 'Review your family protection.',
+    description: 'Check nominee & shared cover settings in TogetherShield.',
+    points: 150,
+    category: 'Family',
+    actionLabel: 'Mark Reviewed',
     completed: false,
   },
   {
     id: 'm3',
-    title: 'Learn 5 insurance terms.',
-    description: 'Explore Sum Insured, Nominee, Waiting Period, Rider & Grace Period in Quest AI.',
+    title: 'Learn one insurance concept.',
+    description: 'Explore Sum Insured, Waiting Period & Exclusions in Quest AI.',
     points: 100,
     category: 'Learning',
+    actionLabel: 'Complete Lesson',
     completed: false,
   },
   {
     id: 'm4',
-    title: 'Complete a wellness challenge.',
-    description: 'Log 7,500+ daily steps for 5 consecutive days to boost your Wellness Score.',
+    title: 'Complete a savings challenge.',
+    description: 'Set aside your monthly emergency buffer target in the Savings Vault.',
+    points: 200,
+    category: 'Savings',
+    actionLabel: 'Complete Goal',
+    completed: false,
+  },
+  {
+    id: 'm5',
+    title: 'Verify your digital documents.',
+    description: 'Run a cryptographic integrity check in LIFEQUEST SecureVault.',
     points: 150,
-    category: 'Wellness',
+    category: 'Security',
+    actionLabel: 'Verify Now',
     completed: false,
   },
 ];
@@ -325,7 +523,7 @@ export const INITIAL_ACTIVE_POLICIES: ActivePolicy[] = [
   {
     id: 'pol-1',
     policyNumber: 'LQ-DEMO-88421',
-    name: 'Insurance रथ Essential Term Shield (Demo)',
+    name: 'LIFEQUEST Essential Term Shield (Demo)',
     category: 'Term Life',
     illustrativeCover: '₹75,00,000',
     samplePremium: '₹840 / mo',

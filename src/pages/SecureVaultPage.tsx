@@ -13,9 +13,11 @@ import {
 import { INITIAL_CONSENTS, INITIAL_LEDGER_BLOCKS } from '../data/mockData';
 import { ConsentPermission, LedgerBlock } from '../types';
 import { useApp } from '../context/AppContext';
+import { SecureVaultIllustration } from '../components/illustrations/VisualAssets';
+import { motion } from 'framer-motion';
 
 export const SecureVaultPage: React.FC = () => {
-  const { showToast } = useApp();
+  const { showToast, triggerCelebration, unlockAchievement, userPoints } = useApp();
   const [blocks, setBlocks] = useState<LedgerBlock[]>(INITIAL_LEDGER_BLOCKS);
   const [consents, setConsents] = useState<ConsentPermission[]>(INITIAL_CONSENTS);
   const [isVerifying, setIsVerifying] = useState(false);
@@ -43,11 +45,16 @@ export const SecureVaultPage: React.FC = () => {
       setBlocks((prev) => [...prev, newBlock]);
       setLastVerifiedHash(newHash);
       setIsVerifying(false);
-      showToast(
-        'Document Integrity Verified (Simulated)',
-        `Cryptographic checksum ${newHash} anchored in Block #${nextBlockNum}.`,
-        'success'
-      );
+      const unlockedTitle = unlockAchievement('ach-6');
+      triggerCelebration({
+        title: 'Document Integrity Verified!',
+        subtitle: `Cryptographic checksum ${newHash} anchored in simulated Block #${nextBlockNum}.`,
+        xpEarned: 150,
+        updatedBalance: userPoints + 150,
+        referenceId: `VER-${nextBlockNum}`,
+        unlockedAchievement: unlockedTitle,
+        showConfetti: false,
+      });
     }, 900);
   };
 
@@ -70,18 +77,21 @@ export const SecureVaultPage: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0866B2]/10 text-[#0866B2] text-xs font-bold mb-2">
-            <Lock className="w-3.5 h-3.5" />
-            Feature 02 • Privacy-First Web3 Security Architecture
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#002B5C]">
-            Insurance रथ SecureVault – Your Data. Your Control.
-          </h1>
-          <p className="text-sm text-slate-600 mt-1 max-w-2xl">
-            Encrypted off-chain storage combined with simulated blockchain consent tokens and
-            cryptographic document hashes for verifiable auditability.
-          </p>
+        <div className="flex items-start gap-4">
+          <SecureVaultIllustration className="w-16 h-16 shrink-0 hidden sm:block" />
+          <div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0866B2]/10 text-[#0866B2] text-xs font-bold mb-2">
+              <Lock className="w-3.5 h-3.5" />
+              Feature 02 • Privacy-First Web3 Security Architecture
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#002B5C]">
+              Insurance रथ SecureVault – Your Data. Your Control.
+            </h1>
+            <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+              Encrypted off-chain storage combined with simulated blockchain consent tokens and
+              cryptographic document hashes for verifiable auditability.
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap gap-2.5">
@@ -136,6 +146,22 @@ export const SecureVaultPage: React.FC = () => {
           <p className="text-2xl font-extrabold mt-1">{Math.min(100, securityScore)} / 100</p>
         </div>
       </div>
+
+      {/* Scanning Line Animation while verifying */}
+      {isVerifying && (
+        <div className="relative overflow-hidden rounded-2xl bg-[#002B5C] text-white p-5 border border-[#00A9E8]/40">
+          <motion.div
+            initial={{ x: '-100%' }}
+            animate={{ x: '200%' }}
+            transition={{ duration: 0.9, repeat: Infinity, ease: 'linear' }}
+            className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#00A9E8]/40 to-transparent pointer-events-none"
+          />
+          <div className="relative flex items-center gap-3 text-sm font-semibold">
+            <Loader2 className="w-5 h-5 animate-spin text-[#00A9E8]" />
+            <span>Computing SHA-256 checksum & anchoring consent token (Simulated)...</span>
+          </div>
+        </div>
+      )}
 
       {/* Verification Success Banner */}
       {lastVerifiedHash && (

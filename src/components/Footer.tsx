@@ -7,7 +7,7 @@ export const Footer: React.FC = () => {
   return (
     <footer
       id="footer-contact"
-      className="bg-gradient-to-br from-[#174E3D] via-[#087F79] to-[#174E3D] text-[#FFFDF9] pt-14 pb-24 md:pb-10 mt-16"
+      className="bg-gradient-to-br from-[#174E3D] via-[#087F79] to-[#174E3D] text-[#FFFDF9] pt-10 pb-20 md:pb-8 mt-10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/15">

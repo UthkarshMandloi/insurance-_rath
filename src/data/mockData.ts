@@ -25,8 +25,8 @@ export const LIFEQUEST_WORLD_REGIONS: WorldRegion[] = [
     rewardHighlight: '+300 XP & Family Guardian Badge',
     route: '/quest-ai',
     ctaLabel: 'Enter Quest AI',
-    gradient: 'from-[#002B5C] to-[#0866B2]',
-    accent: '#00A9E8',
+    gradient: 'from-[#174E3D] to-[#27A65A]',
+    accent: '#78C94A',
   },
   {
     id: 'savings',
@@ -39,8 +39,8 @@ export const LIFEQUEST_WORLD_REGIONS: WorldRegion[] = [
     rewardHighlight: '+200 XP & Savings Starter Badge',
     route: '/shared-insurance',
     ctaLabel: 'Explore TogetherShield',
-    gradient: 'from-[#16A36A] to-[#0D9488]',
-    accent: '#34D399',
+    gradient: 'from-[#087F79] to-[#F28B55]',
+    accent: '#F3C75B',
   },
   {
     id: 'wealth',
@@ -53,8 +53,8 @@ export const LIFEQUEST_WORLD_REGIONS: WorldRegion[] = [
     rewardHighlight: '+100 XP & Wellness Explorer',
     route: '/security',
     ctaLabel: 'Inspect SecureVault',
-    gradient: 'from-[#0866B2] to-[#0284C7]',
-    accent: '#7DD3FC',
+    gradient: 'from-[#933FBA] to-[#087F79]',
+    accent: '#B9B5E8',
   },
   {
     id: 'wellness',
@@ -67,8 +67,8 @@ export const LIFEQUEST_WORLD_REGIONS: WorldRegion[] = [
     rewardHighlight: '+150 XP & Claim Champion',
     route: '/claims-ai',
     ctaLabel: 'Open ClaimCare AI',
-    gradient: 'from-[#0284C7] to-[#16A36A]',
-    accent: '#38BDF8',
+    gradient: 'from-[#D66ACB] to-[#933FBA]',
+    accent: '#FFFDF9',
   },
   {
     id: 'rewards',
@@ -81,8 +81,8 @@ export const LIFEQUEST_WORLD_REGIONS: WorldRegion[] = [
     rewardHighlight: 'Exclusive Tier Perks & Chests',
     route: '/rewards',
     ctaLabel: 'Enter Rewards Arena',
-    gradient: 'from-[#1E1B4B] via-[#002B5C] to-[#0866B2]',
-    accent: '#FACC15',
+    gradient: 'from-[#174E3D] via-[#087F79] to-[#933FBA]',
+    accent: '#F3C75B',
   },
 ];
 
@@ -110,8 +110,8 @@ export const MEMBERSHIP_TIERS: MembershipTier[] = [
     name: 'Gold Member',
     minXP: 1200,
     nextTierXP: 2200,
-    gradient: 'from-[#002B5C] via-[#0866B2] to-[#00A9E8]',
-    accentColor: '#FACC15',
+    gradient: 'from-[#087F79] via-[#27A65A] to-[#F3C75B]',
+    accentColor: '#F3C75B',
     benefits: ['VIP Wellness Challenges', 'TogetherShield Priority Simulator', '1.5x Bonus XP'],
   },
   {
@@ -119,8 +119,8 @@ export const MEMBERSHIP_TIERS: MembershipTier[] = [
     name: 'Platinum Member',
     minXP: 2200,
     nextTierXP: 3500,
-    gradient: 'from-[#0F172A] via-[#002B5C] to-[#0284C7]',
-    accentColor: '#38BDF8',
+    gradient: 'from-[#174E3D] via-[#087F79] to-[#933FBA]',
+    accentColor: '#B9B5E8',
     benefits: ['Dedicated Advisor Support', 'Exclusive Partner Vouchers', 'Zero-Wait Vault Audits'],
   },
   {
@@ -128,8 +128,8 @@ export const MEMBERSHIP_TIERS: MembershipTier[] = [
     name: 'Diamond Member',
     minXP: 3500,
     nextTierXP: null,
-    gradient: 'from-[#1E1B4B] via-[#4C1D95] to-[#0866B2]',
-    accentColor: '#C084FC',
+    gradient: 'from-[#933FBA] via-[#D66ACB] to-[#087F79]',
+    accentColor: '#F3C75B',
     benefits: ['All-Ecosystem VIP Concierge', 'Max Tier Multiplier', 'Annual Wellness Summit'],
   },
 ];

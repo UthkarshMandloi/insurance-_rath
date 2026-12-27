@@ -117,10 +117,10 @@ export const LandingPage: React.FC = () => {
       {/* TRAVEL THROUGH THE 5 ISLANDS BELOW THE HERO */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="text-center max-w-2xl mx-auto">
-          <p className="text-xs font-extrabold uppercase tracking-wider text-[#0866B2] mb-2">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-[#087F79] mb-2">
             Journey Across All Five Regions
           </p>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#002B5C]">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#174E3D]">
             Five Islands. Five Financial Breakthroughs.
           </h2>
           <p className="text-sm text-slate-600 mt-2">
@@ -147,7 +147,7 @@ export const LandingPage: React.FC = () => {
                     reversed ? 'lg:order-2' : 'lg:order-1'
                   }`}
                 >
-                  <div className="bg-gradient-to-b from-[#E0F2FE]/60 to-[#F4F8FC] rounded-3xl p-4 sm:p-6 w-full flex justify-center border border-slate-100">
+                  <div className="bg-gradient-to-b from-[#087F79]/10 to-[#78C94A]/10 rounded-3xl p-4 sm:p-6 w-full flex justify-center border border-[#087F79]/10">
                     <IslandArt className="w-56 h-44 sm:w-64 sm:h-52 drop-shadow-md" />
                   </div>
                 </div>
@@ -184,7 +184,7 @@ export const LandingPage: React.FC = () => {
                   <div className="pt-1">
                     <Link
                       to={chapter.to}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#002B5C] to-[#0866B2] text-white text-sm font-bold hover:opacity-95 shadow-xs transition-all"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#087F79] to-[#27A65A] text-[#FFFDF9] text-sm font-bold hover:opacity-95 shadow-xs transition-all"
                     >
                       {chapter.cta}
                       <ArrowRight className="w-4 h-4" />
@@ -324,18 +324,18 @@ export const LandingPage: React.FC = () => {
 
       {/* FINAL CTA */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-r from-[#002B5C] via-[#0866B2] to-[#00A9E8] rounded-3xl p-8 sm:p-12 text-center text-white shadow-xl">
+        <div className="bg-gradient-to-r from-[#087F79] via-[#27A65A] to-[#933FBA] rounded-3xl p-8 sm:p-12 text-center text-[#FFFDF9] shadow-xl">
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
             Your Financial Journey Deserves More Than a Policy.
           </h2>
-          <p className="text-sm sm:text-base text-sky-100 max-w-xl mx-auto mt-3">
+          <p className="text-sm sm:text-base text-white/90 max-w-xl mx-auto mt-3">
             Explore Quest AI, simulate TogetherShield family cover, or inspect SecureVault in our
             interactive IdeationX prototype.
           </p>
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
               onClick={() => navigate('/dashboard')}
-              className="px-7 py-3.5 rounded-2xl bg-white text-[#002B5C] font-bold text-sm hover:bg-sky-50 shadow-md transition-all inline-flex items-center gap-2"
+              className="px-7 py-3.5 rounded-2xl bg-[#FFFDF9] text-[#174E3D] font-bold text-sm hover:bg-[#F3C75B]/20 hover:text-white border border-white/40 shadow-md transition-all inline-flex items-center gap-2"
             >
               Start Your Insurance रथ
               <ArrowRight className="w-4 h-4" />

@@ -4,12 +4,12 @@ import { Shield } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#002B5C] text-white pt-12 pb-24 md:pb-10 mt-16">
+    <footer className="bg-gradient-to-br from-[#174E3D] via-[#087F79] to-[#174E3D] text-[#FFFDF9] pt-12 pb-24 md:pb-10 mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
           <div className="md:col-span-2 space-y-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-[#00A9E8]">
+              <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-[#F3C75B]">
                 <Shield className="w-5 h-5" />
               </div>
               <div>

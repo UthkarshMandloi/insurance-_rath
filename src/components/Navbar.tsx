@@ -25,20 +25,20 @@ export const Navbar: React.FC = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <header className="sticky top-0 z-40 bg-[#FFFDF9]/90 backdrop-blur-md border-b border-[#087F79]/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Brand */}
           <Link to="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#002B5C] via-[#0866B2] to-[#00A9E8] flex items-center justify-center text-white shadow-sm group-hover:shadow-md transition-shadow">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#087F79] via-[#27A65A] to-[#78C94A] flex items-center justify-center text-[#FFFDF9] shadow-sm group-hover:shadow-md transition-shadow">
               <Shield className="w-5 h-5" />
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-base sm:text-lg tracking-tight text-[#002B5C]">
-                  Insurance <span className="text-[#0866B2]">रथ</span>
+                <span className="font-extrabold text-base sm:text-lg tracking-tight text-[#174E3D]">
+                  Insurance <span className="text-[#087F79]">रथ</span>
                 </span>
-                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F4F8FC] text-[#0866B2] border border-[#0866B2]/20">
+                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#087F79]/10 text-[#087F79] border border-[#087F79]/20">
                   IdeationX Concept
                 </span>
               </div>
@@ -170,9 +170,9 @@ export const Navbar: React.FC = () => {
             </button>
             <button
               onClick={() => navigate('/dashboard')}
-              className="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#002B5C] to-[#0866B2] hover:opacity-95 shadow-sm transition-all inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl text-sm font-semibold text-[#FFFDF9] bg-gradient-to-r from-[#087F79] to-[#27A65A] hover:opacity-95 shadow-sm transition-all inline-flex items-center gap-1.5"
             >
-              <Sparkles className="w-4 h-4 text-[#00A9E8]" />
+              <Sparkles className="w-4 h-4 text-[#F3C75B]" />
               Experience Demo
             </button>
           </div>

@@ -5,44 +5,48 @@ export const ProtectionKingdomIsland: React.FC<{ className?: string }> = ({
 }) => (
   <svg viewBox="0 0 240 200" fill="none" className={className} aria-hidden="true">
     <defs>
-      <linearGradient id="pkTop" x1="20" y1="70" x2="220" y2="140" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#34D399" />
-        <stop offset="55%" stopColor="#16A36A" />
-        <stop offset="100%" stopColor="#059669" />
+      <linearGradient id="pkGrass" x1="20" y1="70" x2="220" y2="140" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#78C94A" />
+        <stop offset="60%" stopColor="#27A65A" />
+        <stop offset="100%" stopColor="#174E3D" />
       </linearGradient>
-      <linearGradient id="pkRock" x1="40" y1="115" x2="180" y2="188" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#92400E" />
-        <stop offset="55%" stopColor="#78350F" />
-        <stop offset="100%" stopColor="#451A03" />
+      <linearGradient id="pkUnder" x1="50" y1="120" x2="170" y2="190" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#D66ACB" />
+        <stop offset="55%" stopColor="#933FBA" />
+        <stop offset="100%" stopColor="#4C1D95" />
       </linearGradient>
     </defs>
-    {/* Floating Underside Rock */}
-    <path d="M36 116L120 186L204 116L170 100H70L36 116Z" fill="url(#pkRock)" />
-    <path d="M68 135L120 186L138 140Z" fill="#451A03" fillOpacity="0.45" />
-    {/* Lush Emerald Island Base */}
-    <ellipse cx="120" cy="112" rx="92" ry="30" fill="url(#pkTop)" stroke="#A7F3D0" strokeWidth="2.5" />
+    {/* Faceted Mystic Purple Under-Rock */}
+    <path d="M36 120L120 190L204 120L174 106H66L36 120Z" fill="url(#pkUnder)" />
+    <path d="M68 134L120 190L142 138Z" fill="#174E3D" fillOpacity="0.28" />
+    {/* Coral / Terracotta Cliff Rim */}
+    <path d="M30 112C30 128 70 138 120 138C170 138 210 128 210 112V120C210 136 170 146 120 146C70 146 30 136 30 120V112Z" fill="#F28B55" />
+    {/* Lush Tropical Green Plateau */}
+    <ellipse cx="120" cy="112" rx="90" ry="28" fill="url(#pkGrass)" stroke="#FFFDF9" strokeOpacity="0.7" strokeWidth="2" />
+    {/* Winding Turquoise River */}
+    <path d="M84 126C95 112 132 114 146 132" stroke="#087F79" strokeWidth="10" strokeLinecap="round" />
+    <path d="M86 126C96 113 130 115 144 131" stroke="#2DD4BF" strokeWidth="4" strokeLinecap="round" />
     {/* Protective Castle */}
-    <rect x="88" y="54" width="64" height="46" rx="4" fill="#F8FAFC" stroke="#002B5C" strokeWidth="2" />
-    <rect x="78" y="42" width="18" height="58" rx="3" fill="#E2E8F0" stroke="#002B5C" strokeWidth="2" />
-    <rect x="144" y="42" width="18" height="58" rx="3" fill="#E2E8F0" stroke="#002B5C" strokeWidth="2" />
-    <path d="M75 44L87 24L99 44H75Z" fill="#0866B2" />
-    <path d="M141 44L153 24L165 44H141Z" fill="#0866B2" />
-    <path d="M104 54L120 26L136 54H104Z" fill="#002B5C" />
+    <rect x="92" y="54" width="56" height="44" rx="4" fill="#FFFDF9" stroke="#174E3D" strokeWidth="2" />
+    <rect x="82" y="42" width="16" height="56" rx="3" fill="#B9B5E8" stroke="#174E3D" strokeWidth="2" />
+    <rect x="142" y="42" width="16" height="56" rx="3" fill="#B9B5E8" stroke="#174E3D" strokeWidth="2" />
+    <path d="M79 44L90 26L101 44H79Z" fill="#087F79" />
+    <path d="M139 44L150 26L161 44H139Z" fill="#087F79" />
+    <path d="M105 54L120 28L135 54H105Z" fill="#933FBA" />
     {/* Glowing Shield Monument */}
     <path
-      d="M120 62L133 67V78C133 87 127 93 120 96C113 93 107 87 107 78V67L120 62Z"
-      fill="#00A9E8"
-      stroke="#FFFFFF"
+      d="M120 62L132 67V77C132 85 126.5 91 120 94C113.5 91 108 85 108 77V67L120 62Z"
+      fill="#0866B2"
+      stroke="#F3C75B"
       strokeWidth="2"
     />
-    <path d="M115 79L118.5 82.5L125.5 75.5" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />
-    {/* Family Home */}
-    <rect x="46" y="88" width="24" height="18" rx="2" fill="#FEF3C7" stroke="#92400E" strokeWidth="1.5" />
-    <path d="M43 89L58 76L73 89H43Z" fill="#EF4444" />
-    {/* Stylized Trees */}
-    <circle cx="178" cy="86" r="11" fill="#10B981" />
-    <circle cx="190" cy="92" r="9" fill="#059669" />
-    <rect x="176" y="96" width="4" height="10" fill="#78350F" />
+    <path d="M115.5 78L118.8 81.5L125 75" stroke="#FFFDF9" strokeWidth="2.3" strokeLinecap="round" />
+    {/* Bulbous Tropical & Purple Trees */}
+    <rect x="52" y="84" width="5" height="18" fill="#78350F" />
+    <circle cx="54" cy="76" r="14" fill="#78C94A" stroke="#27A65A" strokeWidth="1.5" />
+    <rect x="178" y="84" width="5" height="18" fill="#78350F" />
+    <circle cx="180" cy="75" r="14" fill="#933FBA" />
+    <circle cx="189" cy="80" r="10" fill="#D66ACB" />
   </svg>
 );
 
@@ -51,28 +55,26 @@ export const SavingsValleyIsland: React.FC<{ className?: string }> = ({
 }) => (
   <svg viewBox="0 0 240 200" fill="none" className={className} aria-hidden="true">
     <defs>
-      <linearGradient id="svTop" x1="20" y1="80" x2="220" y2="140" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#FDE047" />
-        <stop offset="55%" stopColor="#F59E0B" />
-        <stop offset="100%" stopColor="#D97706" />
+      <linearGradient id="svGrass" x1="25" y1="80" x2="215" y2="140" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#F3C75B" />
+        <stop offset="55%" stopColor="#78C94A" />
+        <stop offset="100%" stopColor="#27A65A" />
       </linearGradient>
     </defs>
-    {/* Rock Underside */}
-    <path d="M40 116L120 184L200 116L165 100H75L40 116Z" fill="#92400E" />
-    <ellipse cx="120" cy="112" rx="88" ry="28" fill="url(#svTop)" stroke="#FEF9C3" strokeWidth="2.5" />
-    {/* Rolling Golden Hills */}
-    <path d="M52 108C70 84 104 84 122 108H52Z" fill="#FBBF24" />
+    {/* Faceted Under-Rock */}
+    <path d="M40 120L120 186L200 120L168 106H72L40 120Z" fill="#933FBA" />
+    <path d="M34 112C34 126 72 136 120 136C168 136 206 126 206 112V120C206 134 168 144 120 144C72 144 34 134 34 120V112Z" fill="#F28B55" />
+    <ellipse cx="120" cy="112" rx="86" ry="26" fill="url(#svGrass)" stroke="#FFFDF9" strokeOpacity="0.7" strokeWidth="2" />
+    {/* Rolling Golden-Green Hills */}
+    <path d="M52 108C70 84 104 84 122 108H52Z" fill="#F3C75B" />
     {/* Open Treasure Chest */}
-    <rect x="92" y="72" width="52" height="32" rx="6" fill="#002B5C" stroke="#FACC15" strokeWidth="2.5" />
-    <path d="M88 72C92 56 144 56 148 72H88Z" fill="#0866B2" stroke="#FACC15" strokeWidth="2.5" />
-    <rect x="113" y="74" width="10" height="12" rx="2" fill="#FACC15" />
-    {/* Floating Gold Coins */}
-    <circle cx="72" cy="78" r="9" fill="#FACC15" stroke="#FEF08A" strokeWidth="2" />
-    <circle cx="164" cy="74" r="10" fill="#FACC15" stroke="#FEF08A" strokeWidth="2" />
-    <circle cx="176" cy="92" r="7" fill="#F59E0B" stroke="#FEF08A" strokeWidth="1.5" />
-    {/* Mini Vault Dome */}
-    <rect x="150" y="92" width="26" height="18" rx="4" fill="#E2E8F0" stroke="#002B5C" strokeWidth="1.8" />
-    <circle cx="163" cy="101" r="5" fill="#0866B2" />
+    <rect x="92" y="72" width="52" height="32" rx="6" fill="#174E3D" stroke="#F3C75B" strokeWidth="2.5" />
+    <path d="M88 72C92 56 144 56 148 72H88Z" fill="#087F79" stroke="#F3C75B" strokeWidth="2.5" />
+    <rect x="113" y="74" width="10" height="12" rx="2" fill="#F3C75B" />
+    {/* Floating Gold Coins & Coral Accents */}
+    <circle cx="70" cy="78" r="9" fill="#F3C75B" stroke="#FFFDF9" strokeWidth="2" />
+    <circle cx="164" cy="74" r="10" fill="#F3C75B" stroke="#FFFDF9" strokeWidth="2" />
+    <circle cx="178" cy="94" r="7" fill="#F28B55" stroke="#FFFDF9" strokeWidth="1.5" />
   </svg>
 );
 
@@ -81,24 +83,23 @@ export const WealthHorizonIsland: React.FC<{ className?: string }> = ({
 }) => (
   <svg viewBox="0 0 240 200" fill="none" className={className} aria-hidden="true">
     <defs>
-      <linearGradient id="whTop" x1="30" y1="80" x2="210" y2="140" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#7DD3FC" />
-        <stop offset="50%" stopColor="#0866B2" />
-        <stop offset="100%" stopColor="#6366F1" />
+      <linearGradient id="whGrass" x1="30" y1="80" x2="210" y2="140" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#78C94A" />
+        <stop offset="50%" stopColor="#087F79" />
+        <stop offset="100%" stopColor="#174E3D" />
       </linearGradient>
     </defs>
-    {/* Crystal Underside */}
-    <path d="M38 116L120 188L202 116L160 100H80L38 116Z" fill="#312E81" />
-    <path d="M88 135L120 188L142 135Z" fill="#4F46E5" fillOpacity="0.6" />
-    <ellipse cx="120" cy="112" rx="90" ry="28" fill="url(#whTop)" stroke="#E0F2FE" strokeWidth="2.5" />
-    {/* Futuristic Glowing Towers */}
-    <rect x="104" y="34" width="32" height="72" rx="6" fill="#002B5C" stroke="#38BDF8" strokeWidth="2" />
-    <path d="M104 42L120 16L136 42H104Z" fill="#00A9E8" />
-    <rect x="114" y="50" width="12" height="36" rx="3" fill="#38BDF8" fillOpacity="0.85" />
-    {/* Lavender & Blue Crystals */}
-    <path d="M62 104L74 62L88 104H62Z" fill="#A855F7" stroke="#E9D5FF" strokeWidth="1.5" />
-    <path d="M152 104L168 56L182 104H152Z" fill="#38BDF8" stroke="#E0F2FE" strokeWidth="1.5" />
-    <path d="M174 106L186 76L196 106H174Z" fill="#818CF8" stroke="#E0E7FF" strokeWidth="1.5" />
+    <path d="M38 120L120 188L202 120L166 106H74L38 120Z" fill="#933FBA" />
+    <path d="M32 112C32 126 72 136 120 136C168 136 208 126 208 112V120C208 134 168 144 120 144C72 144 32 134 32 120V112Z" fill="#F28B55" />
+    <ellipse cx="120" cy="112" rx="88" ry="27" fill="url(#whGrass)" stroke="#B9B5E8" strokeWidth="2" />
+    {/* Glowing Crystal Spire */}
+    <rect x="104" y="36" width="32" height="70" rx="6" fill="#002B5C" stroke="#B9B5E8" strokeWidth="2" />
+    <path d="M104 42L120 18L136 42H104Z" fill="#087F79" />
+    <rect x="114" y="50" width="12" height="34" rx="3" fill="#F3C75B" fillOpacity="0.9" />
+    {/* Mystic Purple & Orchid Crystals */}
+    <path d="M60 104L74 62L88 104H60Z" fill="#933FBA" stroke="#D66ACB" strokeWidth="1.5" />
+    <path d="M154 104L168 58L182 104H154Z" fill="#D66ACB" stroke="#FFFDF9" strokeWidth="1.5" />
+    <path d="M174 106L186 78L196 106H174Z" fill="#B9B5E8" stroke="#FFFDF9" strokeWidth="1.5" />
   </svg>
 );
 
@@ -107,31 +108,30 @@ export const WellnessIslandSVG: React.FC<{ className?: string }> = ({
 }) => (
   <svg viewBox="0 0 240 200" fill="none" className={className} aria-hidden="true">
     <defs>
-      <linearGradient id="wiTop" x1="30" y1="80" x2="210" y2="140" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#FBCFE8" />
-        <stop offset="55%" stopColor="#F472B6" />
-        <stop offset="100%" stopColor="#EC4899" />
+      <linearGradient id="wiGrass" x1="30" y1="80" x2="210" y2="140" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#78C94A" />
+        <stop offset="55%" stopColor="#27A65A" />
+        <stop offset="100%" stopColor="#087F79" />
       </linearGradient>
-      <linearGradient id="waterfallGrad" x1="120" y1="110" x2="120" y2="190" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#38BDF8" />
-        <stop offset="100%" stopColor="#00A9E8" stopOpacity="0.2" />
+      <linearGradient id="wiWaterfall" x1="120" y1="112" x2="120" y2="188" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#2DD4BF" />
+        <stop offset="100%" stopColor="#087F79" stopOpacity="0.25" />
       </linearGradient>
     </defs>
-    {/* Rock Underside */}
-    <path d="M40 116L120 182L200 116L165 100H75L40 116Z" fill="#831843" fillOpacity="0.75" />
-    {/* Waterfall Cascading Down */}
-    <rect x="108" y="114" width="24" height="72" rx="8" fill="url(#waterfallGrad)" />
-    {/* Pastel Pink Island Top */}
-    <ellipse cx="120" cy="112" rx="88" ry="28" fill="url(#wiTop)" stroke="#FCE7F3" strokeWidth="2.5" />
-    {/* Cherry Blossom Trees */}
-    <rect x="70" y="84" width="6" height="22" fill="#78350F" />
-    <circle cx="73" cy="74" r="18" fill="#F9A8D4" stroke="#FDF2F8" strokeWidth="2" />
-    <circle cx="62" cy="80" r="12" fill="#F472B6" />
+    <path d="M40 120L120 184L200 120L168 106H72L40 120Z" fill="#D66ACB" />
+    <path d="M34 112C34 126 72 136 120 136C168 136 206 126 206 112V120C206 134 168 144 120 144C72 144 34 134 34 120V112Z" fill="#F28B55" />
+    {/* Cascading Waterfall */}
+    <rect x="108" y="114" width="24" height="72" rx="8" fill="url(#wiWaterfall)" />
+    <ellipse cx="120" cy="112" rx="86" ry="26" fill="url(#wiGrass)" stroke="#FFFDF9" strokeOpacity="0.7" strokeWidth="2" />
+    {/* Orchid Pink & Purple Canopy Trees */}
+    <rect x="68" y="84" width="6" height="22" fill="#78350F" />
+    <circle cx="71" cy="72" r="18" fill="#D66ACB" stroke="#FFFDF9" strokeWidth="1.5" />
+    <circle cx="60" cy="78" r="12" fill="#933FBA" />
     <rect x="162" y="86" width="6" height="20" fill="#78350F" />
-    <circle cx="165" cy="76" r="16" fill="#F9A8D4" stroke="#FDF2F8" strokeWidth="2" />
+    <circle cx="165" cy="74" r="16" fill="#933FBA" stroke="#FFFDF9" strokeWidth="1.5" />
     {/* Wellness Pavilion */}
-    <rect x="102" y="78" width="36" height="24" rx="4" fill="#FFFFFF" stroke="#DB2777" strokeWidth="1.8" />
-    <path d="M96 80L120 62L144 80H96Z" fill="#EC4899" />
+    <rect x="102" y="78" width="36" height="24" rx="4" fill="#FFFDF9" stroke="#174E3D" strokeWidth="1.8" />
+    <path d="M96 80L120 62L144 80H96Z" fill="#F28B55" />
   </svg>
 );
 
@@ -140,23 +140,23 @@ export const RewardsArenaIsland: React.FC<{ className?: string }> = ({
 }) => (
   <svg viewBox="0 0 240 200" fill="none" className={className} aria-hidden="true">
     <defs>
-      <linearGradient id="raTop" x1="30" y1="80" x2="210" y2="140" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#38BDF8" />
-        <stop offset="50%" stopColor="#0866B2" />
-        <stop offset="100%" stopColor="#002B5C" />
+      <linearGradient id="raGrass" x1="30" y1="80" x2="210" y2="140" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#78C94A" />
+        <stop offset="50%" stopColor="#27A65A" />
+        <stop offset="100%" stopColor="#087F79" />
       </linearGradient>
     </defs>
-    {/* Underside */}
-    <path d="M36 116L120 186L204 116L168 100H72L36 116Z" fill="#1E1B4B" />
-    <ellipse cx="120" cy="112" rx="92" ry="30" fill="url(#raTop)" stroke="#BAE6FD" strokeWidth="2.5" />
+    <path d="M36 120L120 188L204 120L170 106H70L36 120Z" fill="#933FBA" />
+    <path d="M30 112C30 126 70 136 120 136C170 136 210 126 210 112V120C210 134 170 144 120 144C70 144 30 134 30 120V112Z" fill="#F28B55" />
+    <ellipse cx="120" cy="112" rx="90" ry="28" fill="url(#raGrass)" stroke="#F3C75B" strokeWidth="2" />
     {/* Grand Trophy & Arena Arch */}
-    <path d="M84 102V64C84 44 156 44 156 64V102" stroke="#FACC15" strokeWidth="6" strokeLinecap="round" />
-    <path d="M104 62H136V76C136 85 129 92 120 92C111 92 104 85 104 76V62Z" fill="#FACC15" />
-    <rect x="116" y="92" width="8" height="10" fill="#D97706" />
+    <path d="M84 102V64C84 44 156 44 156 64V102" stroke="#F3C75B" strokeWidth="6" strokeLinecap="round" />
+    <path d="M104 62H136V76C136 85 129 92 120 92C111 92 104 85 104 76V62Z" fill="#F3C75B" />
+    <rect x="116" y="92" width="8" height="10" fill="#F28B55" />
     {/* Gift Boxes */}
-    <rect x="54" y="86" width="22" height="18" rx="3" fill="#F43F5E" stroke="#FFFFFF" strokeWidth="1.5" />
-    <rect x="63" y="86" width="4" height="18" fill="#FACC15" />
-    <rect x="164" y="86" width="22" height="18" rx="3" fill="#16A36A" stroke="#FFFFFF" strokeWidth="1.5" />
-    <rect x="173" y="86" width="4" height="18" fill="#FACC15" />
+    <rect x="54" y="86" width="22" height="18" rx="3" fill="#D66ACB" stroke="#FFFDF9" strokeWidth="1.5" />
+    <rect x="63" y="86" width="4" height="18" fill="#F3C75B" />
+    <rect x="164" y="86" width="22" height="18" rx="3" fill="#087F79" stroke="#FFFDF9" strokeWidth="1.5" />
+    <rect x="173" y="86" width="4" height="18" fill="#F3C75B" />
   </svg>
 );

@@ -7,7 +7,7 @@ import { LevelProgress } from './LevelProgress';
 import { PointsCounter } from './PointsCounter';
 import { RewardChest3D } from '../illustrations/VisualAssets';
 
-const CONFETTI_COLORS = ['#00A9E8', '#16A36A', '#FACC15', '#0866B2', '#F43F5E', '#A855F7'];
+const CONFETTI_COLORS = ['#087F79', '#27A65A', '#F3C75B', '#F28B55', '#933FBA', '#D66ACB'];
 
 export const SuccessAnimation: React.FC = () => {
   const { celebration, closeCelebration } = useApp();

@@ -16,11 +16,11 @@ interface RPGQuestBoardProps {
 }
 
 const QUEST_TYPE_STYLES: Record<QuestType, string> = {
-  'MAIN QUEST': 'bg-[#002B5C] text-[#FACC15] border-[#FACC15]/40',
-  'FAMILY QUEST': 'bg-[#0866B2] text-white border-[#00A9E8]/40',
-  'SPECIAL QUEST': 'bg-purple-900 text-purple-100 border-purple-400/40',
-  'SIDE QUEST': 'bg-[#16A36A] text-white border-emerald-300/40',
-  'DAILY QUEST': 'bg-sky-100 text-[#002B5C] border-sky-300',
+  'MAIN QUEST': 'bg-[#174E3D] text-[#F3C75B] border-[#F3C75B]/40',
+  'FAMILY QUEST': 'bg-[#087F79] text-[#FFFDF9] border-[#78C94A]/40',
+  'SPECIAL QUEST': 'bg-[#933FBA] text-[#FFFDF9] border-[#D66ACB]/40',
+  'SIDE QUEST': 'bg-[#27A65A] text-[#FFFDF9] border-[#78C94A]/40',
+  'DAILY QUEST': 'bg-[#F3C75B]/25 text-[#174E3D] border-[#F3C75B]',
 };
 
 export const RPGQuestBoard: React.FC<RPGQuestBoardProps> = ({ missions, onToggleMission }) => {
@@ -118,8 +118,8 @@ export const RPGQuestBoard: React.FC<RPGQuestBoardProps> = ({ missions, onToggle
               onClick={() => onToggleMission(m.id)}
               className={`px-4 py-2.5 rounded-xl text-xs font-extrabold shrink-0 inline-flex items-center justify-center gap-1.5 transition-all w-full sm:w-auto ${
                 m.completed
-                  ? 'bg-[#16A36A] text-white'
-                  : 'bg-gradient-to-r from-[#002B5C] to-[#0866B2] hover:opacity-95 text-white shadow-sm'
+                  ? 'bg-[#27A65A] text-[#FFFDF9]'
+                  : 'bg-gradient-to-r from-[#087F79] to-[#27A65A] hover:opacity-95 text-[#FFFDF9] shadow-sm'
               }`}
             >
               {m.completed ? (

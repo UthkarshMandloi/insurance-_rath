@@ -40,7 +40,7 @@ export const LifeQuestWorldMap: React.FC = () => {
   return (
     <section className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
       {/* World Header */}
-      <div className="px-5 sm:px-7 py-5 bg-gradient-to-r from-[#002B5C] via-[#0866B2] to-[#00A9E8] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="px-5 sm:px-7 py-5 bg-gradient-to-r from-[#174E3D] via-[#087F79] to-[#933FBA] text-[#FFFDF9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
             <Compass className="w-5 h-5 text-[#FACC15]" />

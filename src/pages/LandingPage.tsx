@@ -24,6 +24,7 @@ import {
   TogetherShieldIllustration,
   TrophyGiftIllustration,
 } from '../components/illustrations/VisualAssets';
+import { LifeQuestWorldMap } from '../components/game/LifeQuestWorldMap';
 
 const PILLARS = [
   {
@@ -433,6 +434,11 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* THE LIFEQUEST WORLD PREVIEW */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <LifeQuestWorldMap />
       </section>
 
       {/* FIVE BREAKTHROUGH FEATURES */}

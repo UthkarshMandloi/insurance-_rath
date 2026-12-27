@@ -210,12 +210,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const refId = `LQ-RWD-${Math.floor(100000 + Math.random() * 900000)}`;
       setAgentPoints(nextBalance);
       triggerCelebration({
-        title: 'Reward Redeemed!',
+        title: 'Reward Chest Unlocked!',
         subtitle: `${item.title} has been claimed in your demo account.`,
         pointsDelta: -item.points,
         updatedBalance: nextBalance,
         referenceId: refId,
         showConfetti: true,
+        isChestReward: true,
       });
       return refId;
     },

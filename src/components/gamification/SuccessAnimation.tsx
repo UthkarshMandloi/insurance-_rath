@@ -5,6 +5,7 @@ import { useApp } from '../../context/AppContext';
 import { getTierForXP } from '../../data/mockData';
 import { LevelProgress } from './LevelProgress';
 import { PointsCounter } from './PointsCounter';
+import { RewardChest3D } from '../illustrations/VisualAssets';
 
 const CONFETTI_COLORS = ['#00A9E8', '#16A36A', '#FACC15', '#0866B2', '#F43F5E', '#A855F7'];
 
@@ -60,28 +61,39 @@ export const SuccessAnimation: React.FC = () => {
               <X className="w-5 h-5" />
             </button>
 
-            {/* UPI-Style Large Animated Green Checkmark */}
-            <div className="relative mx-auto w-20 h-20 rounded-full bg-[#16A36A]/15 flex items-center justify-center mb-4">
+            {/* UPI-Style Large Animated Green Checkmark OR Reward Chest Opening */}
+            {celebration.isChestReward ? (
               <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                className="w-16 h-16 rounded-full bg-[#16A36A] flex items-center justify-center shadow-lg shadow-[#16A36A]/30"
+                initial={{ scale: 0.7, rotate: -6 }}
+                animate={{ scale: [0.7, 1.08, 1], rotate: [0, 3, 0] }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
+                className="relative mx-auto w-24 h-24 flex items-center justify-center mb-3"
               >
-                <svg viewBox="0 0 36 36" className="w-9 h-9 text-white" fill="none">
-                  <motion.path
-                    d="M9 18.5L15 24.5L27 12"
-                    stroke="currentColor"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.4, delay: 0.15 }}
-                  />
-                </svg>
+                <RewardChest3D isOpen className="w-24 h-24 drop-shadow-lg" />
               </motion.div>
-            </div>
+            ) : (
+              <div className="relative mx-auto w-20 h-20 rounded-full bg-[#16A36A]/15 flex items-center justify-center mb-4">
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+                  className="w-16 h-16 rounded-full bg-[#16A36A] flex items-center justify-center shadow-lg shadow-[#16A36A]/30"
+                >
+                  <svg viewBox="0 0 36 36" className="w-9 h-9 text-white" fill="none">
+                    <motion.path
+                      d="M9 18.5L15 24.5L27 12"
+                      stroke="currentColor"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      initial={{ pathLength: 0 }}
+                      animate={{ pathLength: 1 }}
+                      transition={{ duration: 0.4, delay: 0.15 }}
+                    />
+                  </svg>
+                </motion.div>
+              </div>
+            )}
 
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#002B5C]">
               {celebration.title}

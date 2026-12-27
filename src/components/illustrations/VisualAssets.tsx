@@ -214,3 +214,65 @@ export const RewardObject3D: React.FC<{ category: string; className?: string }> 
     </svg>
   );
 };
+
+export const PlayerAvatar3D: React.FC<{ className?: string }> = ({ className = 'w-20 h-20' }) => (
+  <svg viewBox="0 0 96 96" fill="none" className={className} aria-hidden="true">
+    <defs>
+      <linearGradient id="avatarBg" x1="10" y1="10" x2="86" y2="86" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#00A9E8" />
+        <stop offset="55%" stopColor="#0866B2" />
+        <stop offset="100%" stopColor="#002B5C" />
+      </linearGradient>
+    </defs>
+    <circle cx="48" cy="48" r="44" fill="url(#avatarBg)" stroke="#BAE6FD" strokeWidth="3" />
+    <circle cx="48" cy="36" r="14" fill="#FDE68A" />
+    <path
+      d="M34 33C34 24 40 20 48 20C56 20 62 24 62 33C58 29 53 27 48 27C43 27 38 29 34 33Z"
+      fill="#0F172A"
+    />
+    <path
+      d="M24 78C26 62 35 54 48 54C61 54 70 62 72 78"
+      fill="#FFFFFF"
+      fillOpacity="0.92"
+    />
+    <path d="M48 56L56 64L48 76L40 64L48 56Z" fill="#00A9E8" />
+    <circle cx="75" cy="23" r="8" fill="#FACC15" stroke="#FFFFFF" strokeWidth="2" />
+    <path d="M75 19V27M71 23H79" stroke="#002B5C" strokeWidth="2" strokeLinecap="round" />
+  </svg>
+);
+
+export const RewardChest3D: React.FC<{ isOpen?: boolean; className?: string }> = ({
+  isOpen = true,
+  className = 'w-24 h-24',
+}) => (
+  <svg viewBox="0 0 96 96" fill="none" className={className} aria-hidden="true">
+    <defs>
+      <radialGradient id="chestGlow" cx="50%" cy="40%" r="50%">
+        <stop offset="0%" stopColor="#FACC15" stopOpacity="0.7" />
+        <stop offset="100%" stopColor="#FACC15" stopOpacity="0" />
+      </radialGradient>
+      <linearGradient id="chestBody" x1="20" y1="42" x2="76" y2="82" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#0866B2" />
+        <stop offset="100%" stopColor="#002B5C" />
+      </linearGradient>
+    </defs>
+    {isOpen && <circle cx="48" cy="36" r="34" fill="url(#chestGlow)" />}
+    {/* Chest Lid */}
+    <path
+      d={isOpen ? 'M18 34C18 22 30 14 48 14C66 14 78 22 78 34L74 42H22L18 34Z' : 'M18 42C18 30 30 24 48 24C66 24 78 30 78 42H18Z'}
+      fill="#002B5C"
+      stroke="#FACC15"
+      strokeWidth="2.5"
+    />
+    {/* Golden Light Beam when open */}
+    {isOpen && (
+      <path d="M26 42L36 16H60L70 42H26Z" fill="#FDE047" fillOpacity="0.35" />
+    )}
+    {/* Chest Base */}
+    <rect x="20" y="42" width="56" height="36" rx="8" fill="url(#chestBody)" stroke="#FACC15" strokeWidth="2.5" />
+    <rect x="20" y="48" width="56" height="6" fill="#FACC15" fillOpacity="0.85" />
+    <rect x="42" y="44" width="12" height="14" rx="3" fill="#FACC15" stroke="#002B5C" strokeWidth="1.5" />
+    <circle cx="48" cy="51" r="2" fill="#002B5C" />
+  </svg>
+);
+

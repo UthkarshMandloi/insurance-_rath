@@ -37,6 +37,28 @@ export interface SuccessCelebrationData {
   referenceId?: string;
   unlockedAchievement?: string;
   showConfetti?: boolean;
+  isChestReward?: boolean;
+}
+
+export type QuestType =
+  | 'MAIN QUEST'
+  | 'SIDE QUEST'
+  | 'DAILY QUEST'
+  | 'SPECIAL QUEST'
+  | 'FAMILY QUEST';
+
+export interface WorldRegion {
+  id: 'protection' | 'savings' | 'wealth' | 'wellness' | 'rewards';
+  name: string;
+  subtitle: string;
+  description: string;
+  progress: number;
+  missionsCount: number;
+  rewardHighlight: string;
+  route: string;
+  ctaLabel: string;
+  gradient: string;
+  accent: string;
 }
 
 export interface IncomeJourneyTier {
@@ -128,6 +150,8 @@ export interface CustomerLeaderboardEntry {
 
 export interface UserMission {
   id: string;
+  questType: QuestType;
+  difficulty: 'Starter' | 'Standard' | 'Heroic';
   title: string;
   description: string;
   points: number;

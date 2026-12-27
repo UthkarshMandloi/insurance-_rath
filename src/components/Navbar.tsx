@@ -24,27 +24,6 @@ export const Navbar: React.FC = () => {
 
   const isActive = (path: string) => location.pathname === path;
 
-  const featureLinks = [
-    {
-      to: '/quest-ai',
-      label: 'Quest AI Assistant',
-      desc: 'Personal conversational insurance guide',
-      icon: Bot,
-    },
-    {
-      to: '/claims-ai',
-      label: 'ClaimCare AI',
-      desc: 'Step-by-step guided claims assistant',
-      icon: FileCheck2,
-    },
-    {
-      to: '/dashboard',
-      label: 'User Dashboard',
-      desc: 'Wellness score, policies & missions',
-      icon: LayoutDashboard,
-    },
-  ];
-
   return (
     <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -82,7 +61,7 @@ export const Navbar: React.FC = () => {
               Home
             </Link>
 
-            {/* Explore Features Dropdown */}
+            {/* Explore World Dropdown */}
             <div
               className="relative"
               onMouseEnter={() => setFeaturesOpen(true)}
@@ -91,62 +70,82 @@ export const Navbar: React.FC = () => {
               <button
                 onClick={() => setFeaturesOpen((prev) => !prev)}
                 className={`px-3 py-2 rounded-xl text-sm font-medium inline-flex items-center gap-1 transition-colors ${
-                  ['/quest-ai', '/claims-ai', '/dashboard'].includes(location.pathname)
+                  ['/shared-insurance', '/security', '/claims-ai'].includes(location.pathname)
                     ? 'text-[#0866B2] bg-[#F4F8FC]'
                     : 'text-slate-600 hover:text-[#002B5C] hover:bg-slate-50'
                 }`}
               >
-                Explore Features
+                Explore World
                 <ChevronDown className="w-4 h-4" />
               </button>
 
               {featuresOpen && (
                 <div className="absolute left-0 top-full pt-2 w-72">
                   <div className="bg-white rounded-2xl shadow-xl border border-slate-200/90 p-2">
-                    {featureLinks.map((item) => {
-                      const Icon = item.icon;
-                      return (
-                        <Link
-                          key={item.to}
-                          to={item.to}
-                          onClick={() => setFeaturesOpen(false)}
-                          className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F4F8FC] transition-colors"
-                        >
-                          <div className="w-8 h-8 rounded-lg bg-[#0866B2]/10 text-[#0866B2] flex items-center justify-center shrink-0 mt-0.5">
-                            <Icon className="w-4 h-4" />
-                          </div>
-                          <div>
-                            <div className="text-sm font-semibold text-[#002B5C]">{item.label}</div>
-                            <div className="text-xs text-slate-500">{item.desc}</div>
-                          </div>
-                        </Link>
-                      );
-                    })}
+                    <Link
+                      to="/shared-insurance"
+                      onClick={() => setFeaturesOpen(false)}
+                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F4F8FC] transition-colors"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-[#0866B2]/10 text-[#0866B2] flex items-center justify-center shrink-0 mt-0.5">
+                        <Users className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="text-sm font-semibold text-[#002B5C]">TogetherShield</div>
+                        <div className="text-xs text-slate-500">Shared couple & family cover</div>
+                      </div>
+                    </Link>
+                    <Link
+                      to="/security"
+                      onClick={() => setFeaturesOpen(false)}
+                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F4F8FC] transition-colors"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-[#0866B2]/10 text-[#0866B2] flex items-center justify-center shrink-0 mt-0.5">
+                        <Lock className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="text-sm font-semibold text-[#002B5C]">SecureVault</div>
+                        <div className="text-xs text-slate-500">Web3 consent & doc integrity</div>
+                      </div>
+                    </Link>
+                    <Link
+                      to="/claims-ai"
+                      onClick={() => setFeaturesOpen(false)}
+                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F4F8FC] transition-colors"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-[#0866B2]/10 text-[#0866B2] flex items-center justify-center shrink-0 mt-0.5">
+                        <FileCheck2 className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="text-sm font-semibold text-[#002B5C]">ClaimCare AI</div>
+                        <div className="text-xs text-slate-500">Guided claims preparation</div>
+                      </div>
+                    </Link>
                   </div>
                 </div>
               )}
             </div>
 
             <Link
-              to="/shared-insurance"
+              to="/dashboard"
               className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
-                isActive('/shared-insurance')
+                isActive('/dashboard')
                   ? 'text-[#0866B2] bg-[#F4F8FC]'
                   : 'text-slate-600 hover:text-[#002B5C] hover:bg-slate-50'
               }`}
             >
-              Shared Insurance
+              My Journey
             </Link>
 
             <Link
-              to="/security"
+              to="/quest-ai"
               className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
-                isActive('/security')
+                isActive('/quest-ai')
                   ? 'text-[#0866B2] bg-[#F4F8FC]'
                   : 'text-slate-600 hover:text-[#002B5C] hover:bg-slate-50'
               }`}
             >
-              Security
+              Quest AI
             </Link>
 
             <Link
